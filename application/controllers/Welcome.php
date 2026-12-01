@@ -44,6 +44,7 @@ class Welcome extends CI_Controller {
 
     public function index()
     {
+        $this->db->order_by('id_job', 'DESC'); // terbaru dulu
         $data['last'] = $this->m_tracer->get_data_last('tbl_jobinfo','1')->result();
         $this->load->view('home_modern', $data);
     }
@@ -58,6 +59,7 @@ class Welcome extends CI_Controller {
         $per_page = 6;
         $this->_pagination(site_url('welcome/lowongan'), $this->db->count_all('tbl_jobinfo'), $per_page);
         $data['page']       = ($this->uri->segment(3)) ? $this->uri->segment(3) : 0;
+        $this->db->order_by('id_job', 'DESC'); // terbaru dulu
         $data['data']       = $this->m_tracer->get_data_list('tbl_jobinfo', $per_page, $data['page']);
         $data['pagination'] = $this->pagination->create_links();
         $this->load->view('km_lowongan', $data);
@@ -68,6 +70,7 @@ class Welcome extends CI_Controller {
         $per_page = 6;
         $this->_pagination(site_url('welcome/berita'), $this->db->count_all('tbl_berita'), $per_page);
         $data['page']       = ($this->uri->segment(3)) ? $this->uri->segment(3) : 0;
+        $this->db->order_by('id_berita', 'DESC'); // terbaru dulu
         $data['data']       = $this->m_tracer->get_data_list('tbl_berita', $per_page, $data['page']);
         $data['pagination'] = $this->pagination->create_links();
         $this->load->view('km_berita', $data);
