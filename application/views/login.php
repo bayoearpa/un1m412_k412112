@@ -1,174 +1,147 @@
-<!--A Design by W3layouts 
-Author: W3layout
-Author URL: http://w3layouts.com
-License: Creative Commons Attribution 3.0 Unported
-License URL: http://creativecommons.org/licenses/by/3.0/
--->
-<!DOCTYPE html>
-<html>
+<?php defined('BASEPATH') OR exit('No direct script access allowed');
+$asset = base_url() . 'assets/karir/';
+$pesan = isset($_GET['pesan']) ? $_GET['pesan'] : '';
+?><!DOCTYPE html>
+<html lang="id">
 <head>
-<title>Tracer Study UNIMAR AMNI Semarang</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="keywords" content="stylish Sign in and Sign up Form A Flat Responsive widget, Login form web template,Flat Pricing tables,Flat Drop downs  Sign up Web Templates, Flat Web Templates, Login signup Responsive web template, Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, SonyEricsson, Motorola web design" />
-<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
-
-
-	<link href="<?php echo base_url() ?>assets/1/css/style.css" rel='stylesheet' type='text/css' media="all" /><!--stylesheet-->
-	<style type="text/css">
-		.alert {
-    padding: 20px;
-    background-color: #32ea32;
-    color: white;
-}
-
-.closebtn {
-    margin-left: 15px;
-    color: white;
-    font-weight: bold;
-    float: right;
-    font-size: 22px;
-    line-height: 20px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.closebtn:hover {
-    color: black;
-}
-
-.alert {
-    opacity: 1;
-    transition: opacity 0.6s; /* 600ms to fade out */
-}
-
-	</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tracer Study | UNIMAR AMNI Semarang</title>
+    <meta name="theme-color" content="#06142b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?php echo $asset ?>css/modern.css?v=2">
 </head>
-<body>
-  <?php 
-    if(isset($_GET['pesan'])){
-      if($_GET['pesan'] == "gagal"){
-        echo "<div class='alert alert-danger'>Login gagal! Username dan password salah.</div>";
-      }else if($_GET['pesan'] == "logout"){
-        echo "<div class='alert alert-danger'>Anda telah logout.</div>";
-      }else if($_GET['pesan'] == "belumlogin"){
-        echo "<div class='alert alert-success'>Silahkan login dulu.</div>";
-      }
-    }
-    ?>
-<h1>Tracer UNIMAR AMNI Semarang</h1>
-<div class="form-w3ls">
-	<div class="form-head-w3l" align="center">
-		<img src="<?php echo base_url() ?>assets/1/images/amni-png.png" width="20%">
-	</div>
-    <ul class="tab-group cl-effect-4">
-        <li class="tab active"><a href="#signin-agile">Masuk</a></li>
-		<li class="tab"><a href="#signup-agile">Daftar</a></li>        
-    </ul>
-    <div class="tab-content">
-        <div id="signin-agile">  
-        <?php echo $this->session->flashdata('message');?> 
-			<form action="<?php echo base_url() ?>Login/login" method="post">
-				
-				<p class="header">NIM / NRP</p>
-				<input type="text" name="nim" placeholder="Masukan NIM / NRP" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'User Name';}" required="required">
-				
-				<p class="header">Password</p>
-				<input type="password" name="password" id="password" placeholder="Masukan Password" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Password';}" required="required">
-				
-				<input type="checkbox" id="brand" value="" onclick="myFunction()">
-				<label for="brand"><span></span> Tampilkan Password</label>
-				
-				<input type="submit" class="sign-in" value="Sign In">
-			</form>
-		</div>
-		<div id="signup-agile">   
-			<form action="<?php echo base_url() ?>Login/insertReg" method="post">
+<body class="km">
+<div class="auth">
+    <aside class="auth-side">
+        <img src="<?php echo $asset ?>img/logo.png" alt="Pusat Karir UNIMAR AMNI Semarang">
+        <h1>Tracer Study alumni UNIMAR AMNI</h1>
+        <p>Data karirmu membantu kampus meningkatkan kualitas pendidikan dan membuka lebih banyak peluang bagi adik tingkat.</p>
+    </aside>
 
-				<p class="header">NIM / NRP</p>
-				<input type="text" name="nim" placeholder="Masukan NIM / NRP" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Masukan NIM / NRP';}" required="required">
+    <div class="auth-main">
+        <div class="auth-card">
+            <?php if ($pesan === 'gagal'): ?>
+                <div class="flash err">Login gagal! Username dan password salah.</div>
+            <?php elseif ($pesan === 'logout'): ?>
+                <div class="flash info">Anda telah logout.</div>
+            <?php elseif ($pesan === 'belumlogin'): ?>
+                <div class="flash ok">Silakan login dulu.</div>
+            <?php endif; ?>
+            <?php echo $this->session->flashdata('message'); ?>
 
-                <p class="header">NIK</p>
-                <input type="text" name="nik" placeholder="Masukan Nomor Induk Kependudukan" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Masukan Nomor Induk Kependudukan';}" required="required">
+            <div class="tabs" role="tablist">
+                <button type="button" class="on" data-pane="signin" role="tab">Masuk</button>
+                <button type="button" data-pane="signup" role="tab">Daftar</button>
+            </div>
 
-							
-				<p class="header">Password</p>
-				<input type="password" name="password" placeholder="Password" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Password';}" required="required">
+            <!-- MASUK -->
+            <div class="pane on" id="signin">
+                <form action="<?php echo base_url() ?>Login/login" method="post">
+                    <div class="fld">
+                        <label class="l" for="l_nim">NIM / NRP</label>
+                        <input type="text" id="l_nim" name="nim" placeholder="Masukkan NIM / NRP" required autocomplete="username">
+                    </div>
+                    <div class="fld">
+                        <label class="l" for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Masukkan password" required autocomplete="current-password">
+                    </div>
+                    <label class="check"><input type="checkbox" id="brand" onclick="myFunction()"> Tampilkan password</label>
+                    <button type="submit" class="btn btn-gold">Masuk</button>
+                </form>
+            </div>
 
-				<p class="header">Bekerja</p>
-           <input type="radio" name="bekerja" id="bekerja" value="1" onclick="">
-           <label>Ya</label>
-           <input type="radio" name="bekerja" id="bekerja" value="2" onclick="">
-           <label>Tidak</label>
-           <div style="margin-bottom: 20px;"></div>
-				
-				<p class="header">Nama Perusahaan</p>
-				<input type="text" name="nama_p" placeholder="Nama Perusahaan" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Masukan Nama Perusahaan';}" required="required">
-				<p class="header">Jabatan</p>
-				<input type="text" name="jabatan" placeholder="Jabatan" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Masukan Jabatan';}" required="required">
+            <!-- DAFTAR -->
+            <div class="pane" id="signup">
+                <form action="<?php echo base_url() ?>Login/insertReg" method="post">
+                    <div class="row2">
+                        <div class="fld">
+                            <label class="l" for="r_nim">NIM / NRP</label>
+                            <input type="text" id="r_nim" name="nim" placeholder="NIM / NRP" required>
+                        </div>
+                        <div class="fld">
+                            <label class="l" for="r_nik">NIK</label>
+                            <input type="text" id="r_nik" name="nik" placeholder="Nomor Induk Kependudukan" required>
+                        </div>
+                    </div>
+                    <div class="fld">
+                        <label class="l" for="r_pw">Password</label>
+                        <input type="password" id="r_pw" name="password" placeholder="Buat password" required autocomplete="new-password">
+                    </div>
+                    <div class="fld">
+                        <span class="l" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:6px">Bekerja</span>
+                        <div class="radios">
+                            <label><input type="radio" name="bekerja" value="1"> Ya</label>
+                            <label><input type="radio" name="bekerja" value="2"> Tidak</label>
+                        </div>
+                    </div>
+                    <div class="row2">
+                        <div class="fld">
+                            <label class="l" for="r_np">Nama Perusahaan</label>
+                            <input type="text" id="r_np" name="nama_p" placeholder="Nama perusahaan" required>
+                        </div>
+                        <div class="fld">
+                            <label class="l" for="r_jb">Jabatan</label>
+                            <input type="text" id="r_jb" name="jabatan" placeholder="Jabatan" required>
+                        </div>
+                    </div>
+                    <div class="row2">
+                        <div class="fld">
+                            <label class="l" for="r_tl">Tahun Lulus</label>
+                            <input type="text" id="r_tl" name="thn_lulus" placeholder="Contoh: 2021" required>
+                        </div>
+                        <div class="fld">
+                            <label class="l" for="r_jd">Jeda (bulan)</label>
+                            <input type="text" id="r_jd" name="jeda" placeholder="Masa tunggu dapat kerja" required>
+                        </div>
+                    </div>
+                    <div class="fld">
+                        <label class="l" for="r_em">Email</label>
+                        <input type="email" id="r_em" name="email" placeholder="Email aktif" required>
+                    </div>
+                    <div class="row2">
+                        <div class="fld">
+                            <label class="l" for="r_tp">No. Telp / HP</label>
+                            <input type="text" id="r_tp" name="no_telp" placeholder="No. telp / HP" required>
+                        </div>
+                        <div class="fld">
+                            <label class="l" for="r_npwp">NPWP</label>
+                            <input type="text" id="r_npwp" name="npwp" placeholder="NPWP" required>
+                        </div>
+                    </div>
+                    <div class="fld">
+                        <label class="l" for="r_dm">Domisili Sekarang</label>
+                        <input type="text" id="r_dm" name="domisili" placeholder="Domisili sekarang" required>
+                    </div>
+                    <button type="submit" class="btn btn-gold">Daftar</button>
+                </form>
+            </div>
 
-        <p class="header">Tahun Lulus </p>
-        <input type="text" name="thn_lulus" placeholder="Isi dengan Tahun Lulus" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Masukan Jeda Waktu';}" required="required">
+            <a class="auth-home" href="<?php echo base_url() ?>">&larr; Kembali ke beranda</a>
+        </div>
+    </div>
+</div>
 
-				<p class="header">Jeda (Bulan) </p>
-				<input type="text" name="jeda" placeholder="Masa Tunggu Mendapatkan Pekerjaan (Bulan)" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Masukan Jeda Waktu';}" required="required">
-				
-        <p class="header">Email </p>
-        <input type="email" name="email" placeholder="Email" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Masukan Email';}" required="required">
-
-        <p class="header">No. Telp / Hp </p>
-        <input type="text" name="no_telp" placeholder="No Telp / Hp" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Masukan No. Telepon / Hp';}" required="required">
-
-         <p class="header">NPWP</p>
-                <input type="text" name="npwp" placeholder="isi NPWP anda" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Masukan NPWP';}" required="required">
-
-           <p class="header">Domisili Sekarang </p>
-				<input type="text" name="domisili" placeholder="Domisili Sekarang" onfocus="this.value = '';" onblur="if (this.value == '') {this.value = 'Masukan Domisili Sekarang';}" required="required">
-
-            
-			
-				
-				<input type="submit" class="register" value="Sign up">
-			</form>
-		</div> 
-    </div><!-- tab-content -->
-</div> <!-- /form -->	  
-<p class="copyright">&copy; 2018 Tracer Study UNIMAR AMNI Semarang. All Rights Reserved | IT UNIMAR AMNI Semarang, Design by <a href="https://w3layouts.com/" target="_blank">w3layouts</a></p>
-<!-- js files -->
-<script src='<?php echo base_url() ?>assets/1/js/jquery.min.js'></script>
-<script src="<?php echo base_url() ?>assets/1/js/index.js"></script>
-<!-- /js files -->
+<script>
+function myFunction() {
+    var x = document.getElementById("password");
+    x.type = (x.type === "password") ? "text" : "password";
+}
+(function () {
+    var tabs = document.querySelectorAll('.tabs button');
+    tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+            tabs.forEach(function (b) { b.classList.toggle('on', b === t); });
+            document.querySelectorAll('.pane').forEach(function (p) {
+                p.classList.toggle('on', p.id === t.getAttribute('data-pane'));
+            });
+        });
+    });
+    // buka tab Daftar bila URL berakhiran #daftar
+    if (location.hash === '#daftar') { tabs[1].click(); }
+})();
+</script>
 </body>
 </html>
-<script type="text/javascript">
-	function myFunction() {
-    var x = document.getElementById("password");
-    if (x.type === "password") {
-        x.type = "text";
-    } else {
-        x.type = "password";
-    }
-}
-
-// Get all elements with class="closebtn"
-var close = document.getElementsByClassName("closebtn");
-var i;
-
-// Loop through all close buttons
-for (i = 0; i < close.length; i++) {
-    // When someone clicks on a close button
-    close[i].onclick = function(){
-
-        // Get the parent of <span class="closebtn"> (<div class="alert">)
-        var div = this.parentElement;
-
-        // Set the opacity of div to 0 (transparent)
-        div.style.opacity = "0";
-
-        // Hide the div after 600ms (the same amount of milliseconds it takes to fade out)
-        setTimeout(function(){ div.style.display = "none"; }, 600);
-    }
-}
-</script>
-
-</script>

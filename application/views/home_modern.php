@@ -1,5 +1,6 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 $asset = base_url() . 'assets/karir/';
+$this->load->view('km_header', array('km_active' => 'beranda', 'km_title' => ''));
 $galeri = array(
 	array('g1', 'Pengarahan Pusat Karir oleh Psikolog',  'g1 w2 t2'),
 	array('g2', 'Pengarahan oleh Ka. P3M',               ''),
@@ -10,40 +11,7 @@ $galeri = array(
 	array('g7', 'Ka. P3M memberikan arahan',             ''),
 	array('g8', 'Peserta seminar Pusat Karir',           ''),
 );
-?><!DOCTYPE html>
-<html lang="id">
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Pusat Karir UNIMAR AMNI Semarang</title>
-	<meta name="description" content="Pusat Karir Universitas Maritim AMNI Semarang: info lowongan kerja, kegiatan, dan tracer study alumni.">
-	<meta name="theme-color" content="#06142b">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="<?php echo $asset ?>css/modern.css?v=1">
-</head>
-<body class="km">
-
-<!-- ================= NAVBAR ================= -->
-<header class="km-nav" id="kmNav">
-	<div class="wrap bar">
-		<a class="brand" href="<?php echo base_url() ?>" aria-label="Pusat Karir UNIMAR AMNI Semarang">
-			<img src="<?php echo $asset ?>img/logo.png" alt="Pusat Karir UNIMAR AMNI Semarang">
-		</a>
-		<button class="km-burger" id="kmBurger" aria-label="Buka menu" aria-expanded="false" aria-controls="kmMenu"><span></span></button>
-		<ul class="km-menu" id="kmMenu">
-			<li><a class="on" href="<?php echo base_url() ?>">Beranda</a></li>
-			<li><a href="<?php echo base_url() ?>tentang">Tentang</a></li>
-			<li><a href="<?php echo base_url() ?>jobinfo">Job Info</a></li>
-			<li><a href="<?php echo base_url() ?>berita">Kegiatan Terkini</a></li>
-			<li><a href="<?php echo base_url() ?>kontak">Kontak</a></li>
-			<li class="cta"><a href="<?php echo base_url() ?>login/">Tracer Study</a></li>
-		</ul>
-	</div>
-</header>
-
-<main>
+?>
 <!-- ================= HERO ================= -->
 <section class="hero">
 	<div class="wrap">
@@ -69,8 +37,14 @@ $galeri = array(
 			<div class="chips">
 				<span class="chip">Nautika</span>
 				<span class="chip">Teknika</span>
+				<span class="chip">Ketatalaksanaan Pelayaran Niaga &amp; Kepelabuhan</span>
 				<span class="chip">Transportasi</span>
-				<span class="chip">KPN</span>
+				<span class="chip">Teknik Transportasi Laut</span>
+				<span class="chip">Teknik Mesin</span>
+				<span class="chip">Teknik Keselamatan</span>
+				<span class="chip">Manajemen Pelabuhan &amp; Logistik Maritim</span>
+				<span class="chip">Perdagangan Internasional</span>
+				<span class="chip">Bisnis Digital</span>
 			</div>
 		</div>
 	</div>
@@ -130,7 +104,7 @@ $galeri = array(
 			<div class="body">
 				<span class="badge">LOWONGAN BARU</span>
 				<h3><?php echo html_escape($row->nama) ?></h3>
-				<p><?php echo html_escape(mb_strimwidth(trim(strip_tags($row->keterangan)), 0, 280, '…', 'UTF-8')) ?></p>
+				<p><?php echo html_escape(km_cut($row->keterangan, 280)) ?></p>
 				<div><a class="btn btn-gold" href="<?php echo base_url() ?>jobinfo">Lihat detail &rarr;</a></div>
 			</div>
 		</article>
@@ -174,41 +148,4 @@ $galeri = array(
 		</div>
 	</div>
 </section>
-</main>
-
-<!-- ================= FOOTER ================= -->
-<footer class="km-foot">
-	<div class="wrap">
-		<div class="cols">
-			<div>
-				<img src="<?php echo $asset ?>img/logo.png" alt="Pusat Karir UNIMAR AMNI Semarang">
-				<p>Pusat Karir Universitas Maritim AMNI Semarang, menghubungkan taruna dan alumni dengan dunia kerja.</p>
-			</div>
-			<div>
-				<h4>Menu</h4>
-				<ul>
-					<li><a href="<?php echo base_url() ?>tentang">Tentang</a></li>
-					<li><a href="<?php echo base_url() ?>jobinfo">Job Info</a></li>
-					<li><a href="<?php echo base_url() ?>berita">Kegiatan Terkini</a></li>
-				</ul>
-			</div>
-			<div>
-				<h4>Layanan</h4>
-				<ul>
-					<li><a href="<?php echo base_url() ?>login/">Tracer Study</a></li>
-					<li><a href="<?php echo base_url() ?>kontak">Kontak</a></li>
-				</ul>
-			</div>
-		</div>
-		<div class="copy">
-			<span>&copy; <?php echo date('Y') ?> Pusat Karir UNIMAR AMNI Semarang.</span>
-			<span>Universitas Maritim AMNI Semarang</span>
-		</div>
-	</div>
-</footer>
-
-<div class="lb" id="kmLb" role="dialog" aria-label="Pratinjau foto"><button aria-label="Tutup">&times;</button><img alt=""></div>
-
-<script src="<?php echo $asset ?>js/modern.js?v=1"></script>
-</body>
-</html>
+<?php $this->load->view('km_footer'); ?>
